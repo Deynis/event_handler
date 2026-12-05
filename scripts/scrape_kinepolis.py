@@ -121,6 +121,13 @@ def accept_cookies(page) -> None:
         page.wait_for_timeout(500)
 
 
+def remove_overlays(page) -> None:
+    """Retire les bannières qui surgissent en cours de route (pub « splash », rappel cookies)
+    et intercepteraient les clics."""
+    page.evaluate("""() => document.querySelectorAll('#splash-banner, #legal-banner')
+        .forEach(el => el.remove())""")
+
+
 def fetch_events(max_dates: int | None = None, headless: bool = False) -> list[dict]:
     from playwright.sync_api import sync_playwright  # import tardif : les tests n'en ont pas besoin
 
@@ -144,6 +151,7 @@ def fetch_events(max_dates: int | None = None, headless: bool = False) -> list[d
         for i, option in enumerate(options):
             if i:
                 page.wait_for_timeout(PAUSE_MS)
+            remove_overlays(page)
             selector.locator(".CaptionCont").click()
             selector.locator("li.opt", has_text=option["label"]).first.click()
             page.wait_for_timeout(500)
