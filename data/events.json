@@ -1,5 +1,5 @@
 {
-  "updated_at": "2026-12-05T20:16:39+01:00",
+  "updated_at": "2026-12-05T20:17:31+01:00",
   "events": [
     {
       "id": "la-scala-2026-12-05-1330-l-age-d-or",
@@ -2699,9 +2699,7 @@
       "categorie": "cinema",
       "titre": "The Pillow Book",
       "debut": "2026-12-11T20:00:00+01:00",
-      "duree_min": 126,
-      "version": "VOST",
-      "note": "Séance spéciale dans le cadre de \"Nuit d'encre” Puzzle / Thionville ‘ précédée d'une conférence sur la calligraphie par Dr. Jackie Helfgott, adjoint à la culture",
+      "note": "Séance précédée d'une conférence sur la calligraphie par Dr. Jackie Helfgott, adjoint au Maire délégué aux affaires culturelles de la Ville de Thionville. - Dans le cadre de Nuit d'Encre / Puzzle-Thionville",
       "url": "https://www.thionville.fr/scala/programmation-cinema"
     },
     {
