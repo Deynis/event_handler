@@ -250,6 +250,7 @@ def parse_page(page) -> Page:
             label = clean(" ".join(line_text(l) for l in lines))
             n = norm(label)
             if "mer." in n and "jeu." in n:
+                band_note = None  # un bandeau placé avant la grille (vœux, annonce) ne décrit aucun film
                 continue
             if n.startswith("evenements"):
                 zone, band_note, group_note = "events", None, None

@@ -510,7 +510,7 @@
   }
  },
  "https://www.philharmonie.lu/fr/programme/2026-27/big-band-christmas-family-edition-000000e9001d50fe": {
-  "lastmod": "2026-10-08T00:00:00+02:00",
+  "lastmod": "2026-12-04T00:00:00+01:00",
   "event": null
  },
  "https://www.philharmonie.lu/fr/programme/2026-27/blooooomi-000000e9001d4c52": {
@@ -703,6 +703,19 @@
    "url": "https://www.philharmonie.lu/fr/programme/2026-27/cecilia-bartoli-celestial-harmonies-000000e9001c7cc0"
   }
  },
+ "https://www.philharmonie.lu/fr/programme/2026-27/cecilia-bartoli-celestial-harmonies-000000e9001efa82": {
+  "lastmod": "2026-12-07T00:00:00+01:00",
+  "event": {
+   "id": "philharmonie-luxembourg-2027-04-20-1930-cecilia-bartoli-celestial-harmonies",
+   "lieu": "Philharmonie Luxembourg",
+   "ville": "Luxembourg",
+   "categorie": "concert",
+   "titre": "Cecilia Bartoli: Celestial Harmonies",
+   "debut": "2027-04-20T19:30:00+02:00",
+   "note": "Grand Auditorium",
+   "url": "https://www.philharmonie.lu/fr/programme/2026-27/cecilia-bartoli-celestial-harmonies-000000e9001efa82"
+  }
+ },
  "https://www.philharmonie.lu/fr/programme/2026-27/celebrating-steve-reich-90-000000e9001cd541": {
   "lastmod": "2026-05-05T00:00:00+02:00",
   "event": {
@@ -730,7 +743,7 @@
   }
  },
  "https://www.philharmonie.lu/fr/programme/2026-27/chicago-symphony-orchestra-klaus-maekelae-000000e9001aabcc": {
-  "lastmod": "2026-11-20T00:00:00+01:00",
+  "lastmod": "2026-12-11T00:00:00+01:00",
   "event": {
    "id": "philharmonie-luxembourg-2027-01-18-1930-chicago-symphony-orchestra-klaus-makela",
    "lieu": "Philharmonie Luxembourg",
@@ -760,7 +773,7 @@
   }
  },
  "https://www.philharmonie.lu/fr/programme/2026-27/chreschtconcert-000000e9001be738": {
-  "lastmod": "2026-06-04T00:00:00+02:00",
+  "lastmod": "2026-12-11T00:00:00+01:00",
   "event": {
    "id": "philharmonie-luxembourg-2026-12-22-1930-chreschtconcert",
    "lieu": "Philharmonie Luxembourg",
@@ -1182,19 +1195,19 @@
   "event": null
  },
  "https://www.philharmonie.lu/fr/programme/2026-27/dream-up-your-own-song-000000e9001de24c": {
-  "lastmod": "2026-09-10T00:00:00+02:00",
+  "lastmod": "2026-12-08T00:00:00+01:00",
   "event": null
  },
  "https://www.philharmonie.lu/fr/programme/2026-27/dream-up-your-own-song-000000e9001de24d": {
-  "lastmod": "2026-09-10T00:00:00+02:00",
+  "lastmod": "2026-12-08T00:00:00+01:00",
   "event": null
  },
  "https://www.philharmonie.lu/fr/programme/2026-27/dream-up-your-own-song-000000e9001de24f": {
-  "lastmod": "2026-09-10T00:00:00+02:00",
+  "lastmod": "2026-12-08T00:00:00+01:00",
   "event": null
  },
  "https://www.philharmonie.lu/fr/programme/2026-27/dream-up-your-own-song-000000e9001de263": {
-  "lastmod": "2026-09-10T00:00:00+02:00",
+  "lastmod": "2026-12-08T00:00:00+01:00",
   "event": null
  },
  "https://www.philharmonie.lu/fr/programme/2026-27/dreams-destiny-000000e9001be6f2": {
@@ -1331,7 +1344,7 @@
   }
  },
  "https://www.philharmonie.lu/fr/programme/2026-27/face-a-face-schubert-lieder-000000e9001d1fc2": {
-  "lastmod": "2026-05-05T00:00:00+02:00",
+  "lastmod": "2026-12-15T00:00:00+01:00",
   "event": {
    "id": "philharmonie-luxembourg-2027-05-23-1600-face-a-face-schubert-lieder",
    "lieu": "Philharmonie Luxembourg",
@@ -1956,6 +1969,19 @@
    "debut": "2027-06-12T19:30:00+02:00",
    "note": "Grand Auditorium",
    "url": "https://www.philharmonie.lu/fr/programme/2026-27/interstellar-000000e9001d0249"
+  }
+ },
+ "https://www.philharmonie.lu/fr/programme/2026-27/ipcl-mallet-duo-2027-000000e9001c9c24": {
+  "lastmod": "2026-12-02T00:00:00+01:00",
+  "event": {
+   "id": "philharmonie-luxembourg-2027-02-14-1500-ipcl-mallet-duo-2027",
+   "lieu": "Philharmonie Luxembourg",
+   "ville": "Luxembourg",
+   "categorie": "concert",
+   "titre": "IPCL – Mallet duo 2027",
+   "debut": "2027-02-14T15:00:00+01:00",
+   "note": "Salle de Musique de Chambre",
+   "url": "https://www.philharmonie.lu/fr/programme/2026-27/ipcl-mallet-duo-2027-000000e9001c9c24"
   }
  },
  "https://www.philharmonie.lu/fr/programme/2026-27/isabelle-faust-le-violon-de-mozart-000000e9001bcb72": {
@@ -2851,6 +2877,19 @@
    "url": "https://www.philharmonie.lu/fr/programme/2026-27/mozart-requiem-000000e9001e655f"
   }
  },
+ "https://www.philharmonie.lu/fr/programme/2026-27/mystical-romances-000000e9001bcb8c": {
+  "lastmod": "2026-12-07T00:00:00+01:00",
+  "event": {
+   "id": "philharmonie-luxembourg-2027-02-18-1930-mystical-romances",
+   "lieu": "Philharmonie Luxembourg",
+   "ville": "Luxembourg",
+   "categorie": "concert",
+   "titre": "Mystical Romances",
+   "debut": "2027-02-18T19:30:00+01:00",
+   "note": "Grand Auditorium",
+   "url": "https://www.philharmonie.lu/fr/programme/2026-27/mystical-romances-000000e9001bcb8c"
+  }
+ },
  "https://www.philharmonie.lu/fr/programme/2026-27/neijoersconcert-000000e9001be743": {
   "lastmod": "2026-11-20T00:00:00+01:00",
   "event": {
@@ -3436,8 +3475,21 @@
    "url": "https://www.philharmonie.lu/fr/programme/2026-27/study-day-andre-lischke-000000e9001dc58e"
   }
  },
+ "https://www.philharmonie.lu/fr/programme/2026-27/study-day-michael-maul-000000e9001dc790": {
+  "lastmod": "2026-12-01T00:00:00+01:00",
+  "event": {
+   "id": "philharmonie-luxembourg-2027-02-21-1400-study-day-michael-maul",
+   "lieu": "Philharmonie Luxembourg",
+   "ville": "Luxembourg",
+   "categorie": "concert",
+   "titre": "Study day Michael Maul",
+   "debut": "2027-02-21T14:00:00+01:00",
+   "note": "Salle de Musique de Chambre",
+   "url": "https://www.philharmonie.lu/fr/programme/2026-27/study-day-michael-maul-000000e9001dc790"
+  }
+ },
  "https://www.philharmonie.lu/fr/programme/2026-27/summerconcert-op-der-kinnekswiss-000000e9001be92c": {
-  "lastmod": "2026-11-27T00:00:00+01:00",
+  "lastmod": "2026-12-01T00:00:00+01:00",
   "event": {
    "id": "philharmonie-luxembourg-2027-07-03-2100-summerconcert-op-der-kinnekswiss",
    "lieu": "Philharmonie Luxembourg",
@@ -3616,7 +3668,7 @@
   "event": null
  },
  "https://www.philharmonie.lu/fr/programme/2026-27/the-great-dictator-000000e9001d4a0c": {
-  "lastmod": "2026-11-20T00:00:00+01:00",
+  "lastmod": "2026-12-04T00:00:00+01:00",
   "event": {
    "id": "philharmonie-luxembourg-2027-04-11-1930-the-great-dictator",
    "lieu": "Philharmonie Luxembourg",
@@ -3756,19 +3808,6 @@
    "debut": "2027-01-25T19:30:00+01:00",
    "note": "Salle de Musique de Chambre",
    "url": "https://www.philharmonie.lu/fr/programme/2026-27/tsotne-zedginidze-musical-prodigy-000000e9001e9672"
-  }
- },
- "https://www.philharmonie.lu/fr/programme/2026-27/turning-points-000000e9001bcb8c": {
-  "lastmod": "2026-11-20T00:00:00+01:00",
-  "event": {
-   "id": "philharmonie-luxembourg-2027-02-18-1930-turning-points",
-   "lieu": "Philharmonie Luxembourg",
-   "ville": "Luxembourg",
-   "categorie": "concert",
-   "titre": "Turning Points",
-   "debut": "2027-02-18T19:30:00+01:00",
-   "note": "Grand Auditorium",
-   "url": "https://www.philharmonie.lu/fr/programme/2026-27/turning-points-000000e9001bcb8c"
   }
  },
  "https://www.philharmonie.lu/fr/programme/2026-27/united-instruments-of-lucilin-ensemble-klang-000000e9001c8dd5": {
@@ -4268,6 +4307,19 @@
    "debut": "2027-03-03T19:30:00+01:00",
    "note": "Salle de Musique de Chambre",
    "url": "https://www.philharmonie.lu/fr/programme/2026-27/zoltan-fejervari-000000e9001cd3ca"
+  }
+ },
+ "https://www.philharmonie.lu/fr/programme/2027-28/tony-ann-quartet-000000e9001dc66d": {
+  "lastmod": "2026-12-01T00:00:00+01:00",
+  "event": {
+   "id": "philharmonie-luxembourg-2027-11-05-2000-tony-ann-quartet",
+   "lieu": "Philharmonie Luxembourg",
+   "ville": "Luxembourg",
+   "categorie": "concert",
+   "titre": "Tony Ann & quartet",
+   "debut": "2027-11-05T20:00:00+01:00",
+   "note": "Grand Auditorium",
+   "url": "https://www.philharmonie.lu/fr/programme/2027-28/tony-ann-quartet-000000e9001dc66d"
   }
  }
 }
