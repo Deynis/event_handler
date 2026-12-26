@@ -25,6 +25,7 @@ from __future__ import annotations
 import re
 import sys
 from dataclasses import dataclass, field
+from difflib import SequenceMatcher
 from datetime import date, datetime, time as dtime, timedelta
 from pathlib import Path
 
@@ -197,6 +198,8 @@ def parse_header(text: str):
     start, end = date(start_year, month1, int(d1)), date(end_year, month2, int(d2))
     if start.weekday() != 2:  # mercredi
         raise ValueError(f"la semaine devrait commencer un mercredi, pas le {start:%d/%m/%Y}")
+    if end < start and month1 > month2:  # coquille « du 30 décembre 2026 au 5 janvier 2026 »
+        end = end.replace(year=start.year + 1)
     return start, end
 
 
@@ -415,6 +418,16 @@ def parse_file(path: Path) -> Page:
     return parse_pdf(path)
 
 
+def drop_misread(known: list[dict], fresh: list[dict]) -> list[dict]:
+    """Écarte les séances déjà connues dont le titre ne diffère que par une faute d'OCR
+    (« Quelques jours à Nagji » / « Nagi ») : même cinéma, même heure, titre presque identique."""
+    def misread(e: dict) -> bool:
+        return any(k["lieu"] == e["lieu"] and k["debut"] == e["debut"] and k["id"] != e["id"]
+                   and SequenceMatcher(None, norm(k["titre"]), norm(e["titre"])).ratio() >= 0.9
+                   for k in known)
+    return [e for e in fresh if not misread(e)]
+
+
 def import_pdfs(paths: list[Path], dry_run: bool = False) -> int:
     doc = merge.load()
     events = doc["events"]
@@ -437,7 +450,7 @@ def import_pdfs(paths: list[Path], dry_run: bool = False) -> int:
             continue
         events = [e for e in events
                   if not (e["lieu"] == LIEU and page.week_start <= parse_iso(e["debut"]).date() <= page.week_end)]
-        events += page.events
+        events += drop_misread(events, page.events)
     if not dry_run:
         merge.save(merge.purge(events))
     return status

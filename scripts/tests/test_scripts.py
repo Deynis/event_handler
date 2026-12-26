@@ -147,6 +147,23 @@ def words(text: str, x1: float = 100) -> list[dict]:
     return [{"text": text, "x1": x1}]
 
 
+class TestScalaImport(unittest.TestCase):
+    def test_header_with_wrong_end_year(self):
+        import extract_pdf
+        self.assertEqual(
+            extract_pdf.parse_header("Horaires du mercredi 30 décembre 2026 au mardi 5 janvier 2026"),
+            (date(2026, 12, 30), date(2027, 1, 5)))
+
+    def test_misread_title_is_not_duplicated(self):
+        import extract_pdf
+        def ev(titre):
+            return extract_pdf._event(titre, datetime(2027, 1, 11, 18, 20), 110, "VOST", None, "cinema")
+        known = [ev("Quelques jours à Nagi")]
+        self.assertEqual(extract_pdf.drop_misread(known, [ev("Quelques jours à Nagji")]), [])
+        for titre in ("Quelques jours à Nagi", "Okinawa"):
+            self.assertEqual(len(extract_pdf.drop_misread(known, [ev(titre)])), 1)
+
+
 class TestUpcomingSlots(unittest.TestCase):
     """Une date sans heure, suivie d'une ligne par séance (« 14h30 : Partie 1 »)."""
     WEEK = (date(2026, 11, 11), date(2026, 11, 17))

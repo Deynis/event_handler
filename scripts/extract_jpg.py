@@ -167,6 +167,7 @@ def parse_image(path: Path) -> ep.Page:
             label = text_of(img.lines(a, b, left_edge, right_edge, band=True))
             n = norm(label)
             if "mer." in n and "jeu." in n:
+                band_note = None  # bandeau placé avant la grille (vœux, annonce), comme pour les PDF
                 continue
             if n.startswith("evenements"):
                 zone, band_note, group_note = "events", None, None
