@@ -11,8 +11,8 @@ Le principe : ce dépôt rassemble les programmes de chaque lieu dans un seul fi
 | La Scala | Thionville | cinéma | dépôt du PDF hebdomadaire dans `pdf/` (ou de l'image dans `jpg/`) |
 | Kinepolis Thionville | Thionville | cinéma | script à lancer sur ton PC |
 | Théâtre de Thionville, Adagio | Thionville | spectacles, concerts | programme de saison saisi dans `json/` |
-| NEST (CDN) | Thionville et alentours | théâtre | automatique, chaque lundi |
-| L'Arsenal | Metz | concerts, spectacles, expos | automatique, chaque lundi |
+| NEST (CDN) | Thionville et alentours | théâtre | automatique, chaque trimestre |
+| L'Arsenal | Metz | concerts, spectacles, expos | automatique, chaque trimestre |
 | Philharmonie Luxembourg | Luxembourg | concerts (sans le jeune public) | script à lancer sur ton PC |
 
 Le widget n'affiche jamais les événements passés ; ils sont retirés du fichier à chaque mise à jour.

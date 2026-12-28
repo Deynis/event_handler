@@ -28,7 +28,7 @@ culture-widget/
 │   ├── import_json.py            # import des json/*.json
 │   └── tests/test_scripts.py     # tests sans réseau
 ├── .github/workflows/
-│   ├── refresh-scrape.yml        # sources automatiques + purge, chaque lundi
+│   ├── refresh-scrape.yml        # sources automatiques + purge, chaque trimestre
 │   └── import-pdf.yml            # import PDF / JSON à chaque dépôt de fichier
 ├── requirements.txt              # dépendances des workflows
 └── requirements-kinepolis.txt    # + Playwright, pour le script Kinepolis
@@ -86,7 +86,7 @@ Principes :
 | `note` | non | texte affiché sous le titre (salle, genre, mentions) |
 | `url` | non | page ouverte au tap sur l'événement |
 
-**Purge** : un événement est supprimé quand sa fin (ou son début s'il n'a pas de fin) est antérieure au début de la journée en cours, heure de Paris. La purge a lieu à chaque écriture du fichier : passage hebdomadaire des sources automatiques, import d'un PDF ou d'un JSON, script Kinepolis. Entre deux passages, le fichier peut contenir des événements passés, mais le widget les masque de lui-même. Une exposition reste jusqu'à son dernier jour.
+**Purge** : un événement est supprimé quand sa fin (ou son début s'il n'a pas de fin) est antérieure au début de la journée en cours, heure de Paris. La purge a lieu à chaque écriture du fichier : passage trimestriel des sources automatiques, import d'un PDF ou d'un JSON, script Kinepolis. Entre deux passages, le fichier peut contenir des événements passés, mais le widget les masque de lui-même. Une exposition reste jusqu'à son dernier jour.
 
 ## Le widget
 
@@ -120,7 +120,7 @@ Aperçu d'une taille précise depuis l'app : ajouter `?apercu=small|medium|large
 
 ### Mises à jour automatiques (`refresh-scrape.yml`)
 
-Le workflow tourne une fois par semaine, le lundi vers 5 h (heure de Paris), et peut être lancé à la main (**Actions > Rafraîchir les événements > Run workflow**). Il exécute `scripts/scrape_sources.py`, qui appelle chaque source de la liste `SOURCES`, purge, valide, puis commite `data/events.json` s'il a changé. Toutes les sources respectent le `robots.txt` des sites et font au plus une requête par seconde.
+Le workflow tourne une fois par trimestre, les 1er janvier, avril, juillet et octobre vers 4 h ou 5 h (heure de Paris), et peut être lancé à la main (**Actions > Rafraîchir les événements > Run workflow**). Il exécute `scripts/scrape_sources.py`, qui appelle chaque source de la liste `SOURCES`, purge, valide, puis commite `data/events.json` s'il a changé. Toutes les sources respectent le `robots.txt` des sites et font au plus une requête par seconde.
 
 #### L'Arsenal (Metz) - `sources/arsenal.py`
 
