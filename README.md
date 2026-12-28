@@ -13,7 +13,7 @@ Le principe : ce dépôt rassemble les programmes de chaque lieu dans un seul fi
 | Théâtre de Thionville, Adagio | Thionville | spectacles, concerts | programme de saison saisi dans `json/` |
 | NEST (CDN) | Thionville et alentours | théâtre | automatique, chaque lundi |
 | L'Arsenal | Metz | concerts, spectacles, expos | automatique, chaque lundi |
-| Philharmonie Luxembourg | Luxembourg | concerts (sans le jeune public) | automatique, chaque lundi |
+| Philharmonie Luxembourg | Luxembourg | concerts (sans le jeune public) | script à lancer sur ton PC |
 
 Le widget n'affiche jamais les événements passés ; ils sont retirés du fichier à chaque mise à jour.
 
@@ -74,7 +74,7 @@ Tu peux ajouter plusieurs widgets avec des paramètres différents, par exemple 
 
 ## Tenir les programmes à jour
 
-La plupart des lieux se mettent à jour seuls. Il reste deux gestes manuels :
+La plupart des lieux se mettent à jour seuls. Il reste trois gestes manuels :
 
 - **La Scala, chaque semaine :** dépose le PDF des horaires dans le dossier `pdf/` du dépôt, ou l'image JPG dans le dossier `jpg/`. Depuis l'iPhone : github.com dans Safari, dépôt > **Add file > Upload files** > **Commit changes**. L'import se fait tout seul en une minute.
 - **Kinepolis, idéalement chaque mercredi :** le site bloque les robots, donc le script ouvre un vrai navigateur sur ton PC. La première fois, installe les outils :
@@ -86,6 +86,12 @@ La plupart des lieux se mettent à jour seuls. Il reste deux gestes manuels :
   ```
   python scripts/scrape_kinepolis.py
   git add data/events.json && git commit -m "Séances Kinepolis" && git push
+  ```
+- **Philharmonie, de temps en temps (une fois par mois par exemple) :** le site refuse les requêtes venant de GitHub, mais pas celles de ton PC :
+  ```
+  pip install -r requirements.txt
+  python scripts/scrape_philharmonie.py
+  git add data && git commit -m "Programme Philharmonie" && git push
   ```
 
 Une nouvelle saison du Théâtre de Thionville ou de l'Adagio se saisit dans un fichier du dossier `json/`. Si une mise à jour automatique échoue (site en panne ou modifié), les anciennes données sont conservées et GitHub t'envoie un e-mail.

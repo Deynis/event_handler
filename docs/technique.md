@@ -17,10 +17,11 @@ culture-widget/
 │   ├── common.py                 # fuseau, normalisation de texte, identifiants, mois
 │   ├── merge.py                  # chargement, remplacement par lieu, purge, validation, écriture
 │   ├── scrape_sources.py         # orchestrateur des sources automatiques
-│   ├── sources/                  # un parseur par lieu « scrapable » depuis GitHub Actions
+│   ├── sources/                  # un parseur par lieu lisible par simples requêtes
 │   │   ├── arsenal.py
 │   │   ├── philharmonie.py
 │   │   └── nest.py
+│   ├── scrape_philharmonie.py    # Philharmonie : à lancer en local
 │   ├── scrape_kinepolis.py       # Kinepolis : navigateur piloté, à lancer en local
 │   ├── extract_pdf.py            # import des PDF de La Scala
 │   ├── extract_jpg.py            # lecture des grilles en image (OCR Tesseract)
@@ -119,7 +120,7 @@ Aperçu d'une taille précise depuis l'app : ajouter `?apercu=small|medium|large
 
 ### Mises à jour automatiques (`refresh-scrape.yml`)
 
-Le workflow tourne une fois par semaine, le lundi vers 5 h (heure de Paris), et peut être lancé à la main (**Actions > Rafraîchir les événements > Run workflow**). Il exécute `scripts/scrape_sources.py`, qui appelle chaque source de la liste `SOURCES`, purge, valide, puis commite `data/events.json` et `data/philharmonie-cache.json` s'ils ont changé. Toutes les sources respectent le `robots.txt` des sites et font au plus une requête par seconde.
+Le workflow tourne une fois par semaine, le lundi vers 5 h (heure de Paris), et peut être lancé à la main (**Actions > Rafraîchir les événements > Run workflow**). Il exécute `scripts/scrape_sources.py`, qui appelle chaque source de la liste `SOURCES`, purge, valide, puis commite `data/events.json` s'il a changé. Toutes les sources respectent le `robots.txt` des sites et font au plus une requête par seconde.
 
 #### L'Arsenal (Metz) - `sources/arsenal.py`
 
@@ -127,19 +128,6 @@ Le workflow tourne une fois par semaine, le lundi vers 5 h (heure de Paris), et 
 - **Parseur :** il ne dépend d'aucune classe CSS. Il repère les liens vers les fiches, remonte jusqu'à la « carte » qui les contient, puis classe chaque ligne de texte (titre, catégorie, dates, lieu, badges).
 - **Dates :** il comprend « 6 oct. 2026, 20h » et les périodes « 21 oct. → 22 oct. 2026 », y compris à cheval sur le nouvel an.
 - **Lieux écartés :** la BAM, les Trinitaires et le « Hors les murs ». Pour les inclure, il faut modifier `OTHER_VENUES`.
-
-#### Philharmonie Luxembourg - `sources/philharmonie.py`
-
-- **Source :** le `robots.txt` interdit les pages de liste (`/fr/programme?page=N`). Le parseur lit donc le sitemap `fr-lu.xml`, garde les fiches directes des saisons en cours ou à venir (`/fr/programme/2026-27/<slug>-<id>`), puis ouvre chaque fiche.
-- **Lecture d'une fiche :**
-  - titre, date et heure dans `og:title` (« Mozart Requiem | 06.03.2027 19:30 ») ;
-  - salle dans le bloc « Détails » ;
-  - jeune public repéré par `data-is-kids="True"` sur le `<h1>`. Ces événements sont écartés.
-- **Cache :** `data/philharmonie-cache.json` associe à chaque fiche sa date `lastmod` du sitemap et le résultat de sa lecture. Une fiche n'est relue que si elle est nouvelle ou modifiée. Il faut environ 7 minutes sans cache, quelques secondes avec. Supprimer le fichier force une relecture complète.
-- **Garde-fous :**
-  - au plus 500 fiches lues par passage ;
-  - échec si plus de 20 % des fiches sont illisibles ;
-  - une fiche en erreur garde sa lecture précédente.
 
 #### NEST (Thionville) - `sources/nest.py`
 
@@ -155,6 +143,20 @@ Le workflow tourne une fois par semaine, le lundi vers 5 h (heure de Paris), et 
   - sinon « Environs de Thionville ».
 - **Lieu inconnu :** le lieu « En attente » est noté « Lieu à confirmer ».
 - **Catégorie :** `concert` si un genre contient « concert » ou « musique », `festival` pour « festival », sinon `spectacle`.
+
+### Philharmonie Luxembourg - `scripts/scrape_philharmonie.py` (en local)
+
+- **Pourquoi en local :** depuis décembre 2026, le site répond 403 aux requêtes venant de GitHub Actions, alors qu'il répond normalement depuis un PC. Le parseur reste dans `sources/philharmonie.py`, mais il n'est plus dans `SOURCES`. Après le script, commiter `data/events.json` et `data/philharmonie-cache.json`.
+- **Source :** le `robots.txt` interdit les pages de liste (`/fr/programme?page=N`). Le parseur lit donc le sitemap `fr-lu.xml`, garde les fiches directes des saisons en cours ou à venir (`/fr/programme/2026-27/<slug>-<id>`), puis ouvre chaque fiche.
+- **Lecture d'une fiche :**
+  - titre, date et heure dans `og:title` (« Mozart Requiem | 06.03.2027 19:30 ») ;
+  - salle dans le bloc « Détails » ;
+  - jeune public repéré par `data-is-kids="True"` sur le `<h1>`. Ces événements sont écartés.
+- **Cache :** `data/philharmonie-cache.json` associe à chaque fiche sa date `lastmod` du sitemap et le résultat de sa lecture. Une fiche n'est relue que si elle est nouvelle ou modifiée. Il faut environ 7 minutes sans cache, quelques secondes avec. Supprimer le fichier force une relecture complète.
+- **Garde-fous :**
+  - au plus 500 fiches lues par passage ;
+  - échec si plus de 20 % des fiches sont illisibles ;
+  - une fiche en erreur garde sa lecture précédente.
 
 ### Kinepolis Thionville - `scripts/scrape_kinepolis.py` (en local)
 
@@ -219,6 +221,7 @@ pip install -r requirements.txt
 python -m unittest discover -s scripts/tests -v       # tests sans réseau
 python scripts/merge.py                                # purge + validation seules
 python scripts/scrape_sources.py                       # sources automatiques + purge
+python scripts/scrape_philharmonie.py                  # Philharmonie (en local)
 python scripts/extract_pdf.py --dry-run pdf/x.pdf      # test d'un PDF de La Scala
 python scripts/extract_pdf.py --dry-run jpg/x.jpg      # idem pour une grille en image (Tesseract + langue fra requis)
 python scripts/import_json.py --dry-run json/x.json    # test d'un programme de saison

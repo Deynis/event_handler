@@ -14,9 +14,10 @@ import sys
 import traceback
 
 import merge
-from sources import arsenal, nest, philharmonie
+from sources import arsenal, nest
 
-SOURCES = [arsenal, philharmonie, nest]
+# La Philharmonie bloque GitHub Actions (403) : voir scrape_philharmonie.py, en local.
+SOURCES = [arsenal, nest]
 
 
 def main() -> int:
